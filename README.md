@@ -1,50 +1,45 @@
 # Compliance Shelf
 
-### VT × Accenture Build Challenge · Independent student project
+### VT × Accenture Build Challenge · Built by Nihal Sirivolu
 
 [![Verify submission](https://github.com/nsirivolu27/compliance-shelf/actions/workflows/verify.yml/badge.svg)](https://github.com/nsirivolu27/compliance-shelf/actions/workflows/verify.yml)
 
-A workspace for federal agency compliance reviews, records management, auditing, and funding decisions. Built with synthetic Department of Veterans Affairs (VA) and Social Security Administration (SSA) examples.
+Compliance Shelf brings records, supporting documents, review decisions, and funding requests into one workspace for federal agency reviewers and auditors.
 
-[Demo video](docs/media/compliance-shelf-demo.mp4) · [Walkthrough](docs/DEMO.md) · [API reference](apps/records-contracting/docs/API.md) · [Submission downloads](https://github.com/nsirivolu27/compliance-shelf/releases)
+A reviewer can answer three questions: **What supports this decision? What needs attention? How did the case change?** The demonstration follows synthetic Department of Veterans Affairs (VA) and Social Security Administration (SSA) cases.
+
+[Watch demo](https://youtu.be/uC40SgEkYcU) · [Reviewer guide](docs/REVIEWER_GUIDE.md) · [Walkthrough](docs/DEMO.md) · [API reference](apps/records-contracting/docs/API.md)
 
 ![Compliance Shelf — VT × Accenture Build Challenge](docs/media/title-card.png)
 
-## Workflows
+## The workflow
 
-- **Evidence review:** connect documents and cited passages to checks, reviewer notes, and assessment history.
-- **Records management:** track owners, retention schedules, and active holds.
-- **Follow-up:** organize missing evidence, assigned tasks, and review deadlines.
-- **VA / SSA intake:** manage form references and synthetic intake worksheets.
-- **Funding:** simulate proposals, approvals, and reversals; enforce budget limits and keep agency balances separate.
-- **Auditing:** trace saved decisions and export case packets with supporting evidence and activity history.
+**Open a case → inspect evidence → record an assessment → follow up → review funding → export the history.**
 
-## Architecture
-
-| Layer | Technology and role |
+| Work | What the reviewer can do |
 |---|---|
-| Interface | HTML, CSS, and browser JavaScript modules |
-| Backend | Node.js HTTP services with pure TypeScript decision rules |
-| Services | Gateway, workflow, documents, jobs, policies, audit, guided assistant, and worker |
-| Storage | JSON stores with revision checks, retry handling, and before/after history |
-| OpenAI API | backend integration for evidence summaries and draft reviewer notes; human review before saving |
-| AWS — optional | Deployment templates and backend packaging |
+| Compliance review | Connect checks to documents and cited passages; compare earlier and current assessments. |
+| Records | Track ownership, schedules, and holds alongside the case. |
+| Follow-up | Assign tasks, inspect missing documentation, and track entered deadlines. |
+| VA and SSA intake | Organize form references, worksheets, and missing information. |
+| Funding | Simulate proposals, approvals, and reversals with budget checks and separate agency balances. |
+| Auditing | Inspect saved decisions, their rationale, and before/after values; export supporting case packets. |
 
-The current guided assistant uses deterministic tools. The planned OpenAI layer would explain retrieved evidence; existing rules would continue to calculate funding balances and enforce records holds.
+## Follow one decision
 
-## Repository
+The VA portal case starts with an accessibility evaluation and keyboard defects. A later retest supports a new assessment while the earlier assessment remains available. The records hold stays visible throughout.
 
-| Folder | Contents |
+The reviewer then approves a $420,000 monitoring proposal against a $1.2 million budget. Remaining funds change from $700,000 to $280,000. A $900,000 request is refused by the budget rule. The case packet connects the funding decision to its supporting evidence and history.
+
+## Architecture and code
+
+| Layer | Implementation |
 |---|---|
-| `apps/records-contracting/` | Application, API, decision rules, tests, and documentation |
-| `services/` | Local backend services and integration tests |
-| `demo/` | Synthetic documents and walkthrough scenarios |
-| `docs/` | Submission notes, verification, and final demo video |
-| `infra/` | Container and AWS configuration |
-| `app/`, `tests/` | Optional Python video-evidence module |
+| Interface | HTML, CSS, and browser JavaScript in [public](apps/records-contracting/public/) |
+| Decision rules | Pure TypeScript in [core](apps/records-contracting/src/lib/core/) |
+| Backend | Eight Node.js services in [services](services/): gateway, workflow, documents, jobs, policies, audit, assistant, and worker |
+| Persistence | JSON stores with revision checks, retry receipts, and recorded changes |
+| Guided assistant | Deterministic tools in one [registry](apps/records-contracting/src/lib/tools/registry.mjs) |
+| Extension design | Planned OpenAI evidence summaries and reviewer drafts; [AWS infrastructure](infra/) |
 
-## Verification
-
-Node.js 22.23.5 · 111 application tests + 26 service tests · TypeScript and build checks pass on Windows and Ubuntu.
-
-[View automated checks](https://github.com/nsirivolu27/compliance-shelf/actions/workflows/verify.yml) · [Product details](apps/records-contracting/docs/PRODUCT.md)
+The [reviewer guide](docs/REVIEWER_GUIDE.md) maps each workflow to its source files and tests. [Automated checks](https://github.com/nsirivolu27/compliance-shelf/actions/workflows/verify.yml) cover application tests, service integration, TypeScript, and builds on Windows and Ubuntu.

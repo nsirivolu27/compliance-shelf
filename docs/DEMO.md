@@ -36,6 +36,6 @@ For a persistent development workspace instead, run `npm run dev` and open http:
 7. **SSA:** select SSA. Its $800,000 budget, $300,000 approved and $500,000 remaining are separate from VA.
 8. **Audit handoff:** return to the VA case and download its case packet. Open Audit report, Activity and Audit export to inspect the supporting trail and download the workspace packet.
 
-The final narrated video is [here](media/compliance-shelf-demo.mp4). It lasts 3 minutes 44.5 seconds and includes the builder's recorded voice. Its captured screens, brief action clips and readable holds are cut to the spoken workflow. Loaded queue, planning and VA benefits views come from a fresh isolated synthetic capture. It includes a title card and no caption overlays.
+The [final narrated video](https://youtu.be/uC40SgEkYcU) lasts 3 minutes 44.5 seconds and follows this workflow with the builder's recorded voice. For the architecture and source-to-test map, see the [reviewer guide](REVIEWER_GUIDE.md).
 
 The recording shows decisions made during its own isolated session; a fresh run correctly starts before those decisions.
